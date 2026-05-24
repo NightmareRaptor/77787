@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anime Explorer</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b1020;
+        color: white;
+    }
+
+    header {
+        padding: 30px;
+        text-align: center;
+        background: linear-gradient(90deg, #ff4d6d, #6c63ff);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+    }
+
+    #search {
+        margin-top: 15px;
+        padding: 10px;
+        width: 60%;
+        max-width: 400px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .filters button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        background: #1f2a4a;
+        color: white;
+        transition: 0.2s;
+    }
+
+    .filters button:hover {
+        background: #3b4cff;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .card {
+        background: #141b34;
+        padding: 15px;
+        border-radius: 12px;
+        transition: transform 0.2s;
+        border: 1px solid #263159;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .tag {
+        font-size: 12px;
+        color: #aaa;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Anime Explorer</h1>
+    <p>Discover anime by genre</p>
+    <input id="search" placeholder="Search anime..." oninput="render()" />
+</header>
+
+<div class="filters">
+    <button onclick="setFilter('all')">All</button>
+    <button onclick="setFilter('action')">Action</button>
+    <button onclick="setFilter('fantasy')">Fantasy</button>
+    <button onclick="setFilter('romance')">Romance</button>
+    <button onclick="setFilter('dark')">Dark</button>
+    <button onclick="setFilter('comedy')">Comedy</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+    Built for anime fans • GitHub Pages ready
+</footer>
+
+<script>
+const anime = [
+    { name: "Attack on Titan", genre: "dark", desc: "Humanity vs Titans in a brutal world." },
+    { name: "Demon Slayer", genre: "fantasy", desc: "A boy fights demons to save his sister." },
+    { name: "Jujutsu Kaisen", genre: "dark", desc: "Cursed spirits and sorcerers battle." },
+    { name: "One Piece", genre: "action", desc: "Pirate adventure for the ultimate treasure." },
+    { name: "Naruto", genre: "action", desc: "Ninja story of growth and friendship." },
+    { name: "Your Name", genre: "romance", desc: "Two lives connected across time." },
+    { name: "Horimiya", genre: "romance", desc: "Hidden sides of high school romance." },
+    { name: "Spy x Family", genre: "comedy", desc: "Fake family, real chaos." },
+    { name: "Konosuba", genre: "comedy", desc: "Isekai parody full of chaos and laughs." },
+    { name: "Frieren", genre: "fantasy", desc: "Life after the hero’s journey ends." }
+];
+
+let currentFilter = "all";
+
+function setFilter(f) {
+    currentFilter = f;
+    render();
+}
+
+function render() {
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    anime
+        .filter(a => currentFilter === "all" || a.genre === currentFilter)
+        .filter(a => a.name.toLowerCase().includes(search))
+        .forEach(a => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${a.name}</h3>
+                <p class="tag">${a.genre.toUpperCase()}</p>
+                <p>${a.desc}</p>
+            `;
+            grid.appendChild(card);
+        });
+}
+
+render();
+</script>
+
+</body>
+</html>
